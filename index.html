@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b5a40">
+<meta name="description" content="ARTU Kas - catatan pemasukan dan pengeluaran pribadi, offline, data tersimpan di perangkat.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARTU Kas">
+<title>ARTU Kas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"><div id="view"></div></div>
+<button id="fab" class="fab" data-a="add" data-type="out" aria-label="Catat transaksi">+</button>
+<nav id="nav" class="nav" aria-label="Menu utama">
+  <button data-a="tab" data-t="home"><i>🏠</i><span>Beranda</span></button>
+  <button data-a="tab" data-t="tx"><i>🧾</i><span>Transaksi</span></button>
+  <button data-a="tab" data-t="stats"><i>📊</i><span>Analitik</span></button>
+  <button data-a="tab" data-t="budget"><i>🎯</i><span>Anggaran</span></button>
+  <button data-a="tab" data-t="goals"><i>🏔️</i><span>Target</span></button>
+</nav>
+<div id="modal"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
