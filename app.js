@@ -6,7 +6,7 @@ const KEY = 'artukas.v1';
 const P = {
   home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
   receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
-  chart:'<path d="M5 20V11M12 20V4M19 20v-7"/>',
+  chart:'<rect x="4" y="11" width="4.5" height="9" rx="1.4"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.4"/><rect x="15.5" y="8" width="4.5" height="12" rx="1.4"/>',
   wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/>',
   mountain:'<path d="M3 20l6-11 4 6 3-4 5 9z"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
@@ -56,7 +56,47 @@ const P = {
   bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
   edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>', refresh:'<path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/>'
 };
-const I = (n, s) => `<svg class="i" viewBox="0 0 24 24" width="${s || 20}" height="${s || 20}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.box}</svg>`;
+P.navhome='<path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><rect x="10" y="14" width="4" height="6" rx="1"/><path d="M16.5 7V4.5h2V9"/>';
+P.navstats='<path d="M4 20h16"/><rect x="5" y="14" width="3.6" height="6" rx="1"/><rect x="10.2" y="11" width="3.6" height="9" rx="1"/><rect x="15.4" y="12.5" width="3.6" height="7.5" rx="1"/><path d="M4.5 9l4-3 4 2.4L19 3"/><path d="M15.5 3H19v3.5"/>';
+P.navbudget='<path d="M11 5a8 8 0 1 0 8 8h-8z"/><path d="M14 3.5a7 7 0 0 1 6.5 6.5H14z"/>';
+P.navgoals='<circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.5"/><circle cx="11" cy="13" r="1"/><path d="M11 13l9-9M16.5 4H20v3.5"/>';
+P.navprofile='<circle cx="11" cy="8" r="4"/><path d="M3 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/><path d="M18.5 2.5l.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/>';
+P.cal='<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v3.5M16 3v3.5"/>';
+const FILL2 = {
+  navhome:'<rect x="10" y="14" width="4" height="6" rx="1"/>', navbudget:'<path d="M14 3.5a7 7 0 0 1 6.5 6.5H14z"/>', navgoals:'<circle cx="11" cy="13" r="4.5"/>',
+  navstats:'<rect x="10.2" y="11" width="3.6" height="9" rx="1"/>', navprofile:'<path d="M18.5 2.5l.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/>',
+  cal:'<path d="M3.5 8.5A3.5 3.5 0 0 1 7 5h10a3.5 3.5 0 0 1 3.5 3.5V10h-17z"/>'
+};
+const FILL = {
+  navhome:'<path d="M5.5 10.5L12 5l6.5 5.5V20h-13z"/>', navstats:'<rect x="5" y="14" width="3.6" height="6" rx="1"/><rect x="10.2" y="11" width="3.6" height="9" rx="1"/><rect x="15.4" y="12.5" width="3.6" height="7.5" rx="1"/>',
+  navbudget:'<path d="M11 5a8 8 0 1 0 8 8h-8z"/>', navgoals:'<circle cx="11" cy="13" r="8"/>', navprofile:'<circle cx="11" cy="8" r="4"/><path d="M3 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/>', cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/>',
+  home:'<path d="M4 11l8-7 8 7v9H4z"/>', wallet:'<path d="M3 9h17v11H5a2 2 0 0 1-2-2z"/>',
+  chart:'<rect x="4" y="11" width="4.5" height="9" rx="1.4"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.4"/><rect x="15.5" y="8" width="4.5" height="12" rx="1.4"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6z"/>',
+  clip:'<rect x="6" y="4" width="12" height="17" rx="2"/>', help:'<circle cx="12" cy="12" r="9"/>', okc:'<circle cx="12" cy="12" r="9"/>', xc:'<circle cx="12" cy="12" r="9"/>',
+  smile:'<circle cx="12" cy="12" r="9"/>', target:'<circle cx="12" cy="12" r="9"/>', coins:'<circle cx="9" cy="9" r="6"/>', award:'<circle cx="12" cy="9" r="6"/>',
+  bag:'<path d="M5 8h14l-1 12H6z"/>', book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/>', users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5z"/>',
+  film:'<rect x="3" y="5" width="18" height="14" rx="2"/>', box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/>', briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/>',
+  laptop:'<rect x="4" y="5" width="16" height="11" rx="2"/>', gift:'<rect x="3" y="9" width="18" height="12" rx="1.5"/>', car:'<rect x="3" y="16" width="18" height="4" rx="1.5"/><path d="M5 16l1.5-6a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16z"/>',
+  utensils:'<path d="M5 3h4v6a2 2 0 0 1-4 0z"/>', leaf:'<path d="M12 12C12 7 8 5 4 5c0 4 2 7 8 7zM12 14c0-4 3-6 8-6 0 4-2 6-8 6z"/>', landmark:'<path d="M3 10l9-6 9 6z"/>',
+  bulb:'<path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>', cap:'<path d="M2 9l10-5 10 5-10 5z"/>',
+  receipt:null, mountain:null, zap:null, cross:null, shield:null, star:null, diamond:null, moon:null, plane:null, heart:null, warn:'<path d="M12 3l10 18H2z"/>', file:'<path d="M6 3h9l4 4v14H6z"/>', edit:null, bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/>'
+};
+const AUTO = ['receipt','mountain','zap','cross','shield','star','diamond','moon','plane','heart'];
+const I = (n, s) => { const f = AUTO.includes(n) ? '<path d="' + ((P[n].match(/d="([^"]+)"/) || [])[1] || '') + '"/>' : FILL[n]; return `<svg class="i" viewBox="0 0 24 24" width="${s || 20}" height="${s || 20}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${f ? '<g class="f" fill="currentColor" fill-opacity=".2" stroke="none">' + f + '</g>' : ''}${FILL2[n] ? '<g class="f2" fill="currentColor" fill-opacity=".5" stroke="none">' + FILL2[n] + '</g>' : ''}${P[n] || P.box}</svg>`; };
+const W_ = '<path d="M7 22a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5z" fill="url(#g%)"/><path d="M7 27h34v-5a5 5 0 0 0-5-5H12a5 5 0 0 0-5 5z" fill="#fff" fill-opacity=".16"/><rect x="28" y="28" width="15" height="9.5" rx="4.75" fill="#fff" fill-opacity=".93"/><circle cx="33.5" cy="32.75" r="2.2" fill="#12805c"/>';
+const COIN = (x, y, r, arrow) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gY)"/><circle cx="${x}" cy="${y}" r="${r - 3.2}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/><path d="${arrow === 'd' ? `M${x} ${y - 3.2}v6.4m-2.6-2.6L${x} ${y + 3.2}l2.6-2.6` : `M${x} ${y + 3.2}v-6.4m-2.6 2.6L${x} ${y - 3.2}l2.6 2.6`}" fill="none" stroke="#9a6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+const SPARK = (x, y, k) => `<path d="M${x} ${y - 4 * k}l${1.1 * k} ${2.9 * k} ${2.9 * k} ${1.1 * k}-${2.9 * k} ${1.1 * k}-${1.1 * k} ${2.9 * k}-${1.1 * k}-${2.9 * k}-${2.9 * k}-${1.1 * k} ${2.9 * k}-${1.1 * k}z" fill="#f7c545"/>`;
+const FI_ = {
+  inc: COIN(22, 13, 9.5, 'd') + W_.replace('%', 'G') + SPARK(40, 10, 1.3) + SPARK(8, 8, .9),
+  out: W_.replace('%', 'O') + COIN(33, 12, 9, 'u') + '<path d="M5 10h10M8 15h8" stroke="#f7a23b" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>' + SPARK(9, 27, .0),
+  plan: '<rect x="6" y="9" width="36" height="33" rx="9" fill="#eef4ff" stroke="#c3d4f5" stroke-width="1.5"/><path d="M6 18a9 9 0 0 1 9-9h18a9 9 0 0 1 9 9v2H6z" fill="url(#gB)"/><rect x="14" y="5" width="4.4" height="10" rx="2.2" fill="#2a4a8a"/><rect x="29.6" y="5" width="4.4" height="10" rx="2.2" fill="#2a4a8a"/><rect x="12" y="26" width="15" height="3.6" rx="1.8" fill="#b6c8ee"/><rect x="12" y="33" width="10" height="3.6" rx="1.8" fill="#d3def5"/><circle cx="35" cy="35" r="9.5" fill="url(#gG)" stroke="#fff" stroke-width="2.5"/><path d="M30.6 35.2l3.1 3.1 5.6-6.2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  ask: '<rect x="22.4" y="12" width="3.2" height="28" rx="1.6" fill="#3d5a4d"/><rect x="13" y="39" width="22" height="4.5" rx="2.25" fill="#3d5a4d"/><path d="M8 17.5L40 11.5" stroke="#3d5a4d" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="14.5" r="3" fill="#f7c545"/><path d="M8.5 18L3.5 31h10zM39.5 12l-5 13h10z" fill="none" stroke="#3d5a4d" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 31h13a6.5 5 0 0 1-13 0z" fill="url(#gG)"/><path d="M33 25h13a6.5 5 0 0 1-13 0z" fill="url(#gO)"/><circle cx="8.5" cy="26.5" r="4.2" fill="url(#gY)"/><path d="M6.6 26.6l1.4 1.4 2.6-3" fill="none" stroke="#9a6200" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const FI = (n, s) => `<svg class="fi" viewBox="0 0 48 48" width="${s || 34}" height="${s || 34}" aria-hidden="true">${FI_[n]}</svg>`;
+const DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f8a5f"/></linearGradient><linearGradient id="gO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa94d"/><stop offset="1" stop-color="#ea4a3c"/></linearGradient><linearGradient id="gY" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0a21a"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c8cff"/><stop offset="1" stop-color="#3b5bdb"/></linearGradient></defs></svg>';
+const grad = c => `background:linear-gradient(140deg,${c},color-mix(in srgb,${c} 60%,#001a10));box-shadow:0 6px 12px ${c}44`;
+const gt = (ic, c, s) => `<span class="ti g" style="${grad(c)}">${I(ic, s || 22)}</span>`;
 
 /* ---------- Konfigurasi ---------- */
 const OUT = [
@@ -95,7 +135,7 @@ const EMOJI_MAP = {'🎯':'target','🛡️':'shield','🏠':'home','🚗':'car'
 const MON = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const MON3 = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const catOf = (type,id) => { const l = type === 'in' ? INC : OUT; return l.find(c => c.id === id) || l[l.length-1]; };
-const tile = (c, s) => `<span class="ti" style="background:${c.c}1c;color:${c.c}">${I(c.i, s || 22)}</span>`;
+const tile = (c, s) => gt(c.i, c.c, s);
 
 /* ---------- Util ---------- */
 const $ = s => document.querySelector(s);
@@ -294,17 +334,17 @@ function countUp(el) {
 
 /* ---------- Ilustrasi ---------- */
 const SVG_CITY = `<svg viewBox="0 0 340 250" role="img" aria-label="Ilustrasi kota saat matahari terbit"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9f5"/><stop offset=".6" stop-color="#ffe9c7"/><stop offset="1" stop-color="#ffd7a8"/></linearGradient><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb584"/><stop offset="1" stop-color="#0f6b4b"/></linearGradient></defs><rect width="340" height="250" fill="url(#sk)"/><circle cx="252" cy="130" r="38" fill="#fff4c9" opacity=".8"/><circle cx="252" cy="130" r="24" fill="#ffd36b"/><g fill="#8fb9c9" opacity=".65"><rect x="36" y="118" width="20" height="70"/><rect x="60" y="100" width="24" height="88"/><rect x="88" y="128" width="18" height="60"/><rect x="110" y="108" width="22" height="80"/><rect x="136" y="134" width="20" height="54"/></g><path d="M0 188 C60 166 120 192 180 178 C240 164 290 186 340 172 L340 250 L0 250Z" fill="url(#hl)"/><path d="M0 222 C70 202 140 226 220 210 C270 202 310 214 340 206 L340 250 L0 250Z" fill="#0a4a35"/><g><rect x="58" y="164" width="6" height="34" rx="3" fill="#7a4a2a"/><circle cx="61" cy="158" r="18" fill="#1f9d6e"/><circle cx="49" cy="167" r="12" fill="#2fb584"/><circle cx="74" cy="167" r="12" fill="#17835c"/></g><g transform="translate(150 150)"><circle cx="14" cy="8" r="7" fill="#f3c9a5"/><path d="M6 6c0-8 16-8 16 0 0 3-1 4-2 5-2-3-10-3-12-5z" fill="#3b2a20"/><path d="M4 30c0-8 4-14 10-14s10 6 10 14v8H4z" fill="#f2b92f"/><rect x="18" y="22" width="9" height="15" rx="2" fill="#12251d"/></g></svg>`;
-const SVG_MOUNT = `<svg viewBox="0 0 340 150" role="img" aria-label="Ilustrasi pegunungan"><defs><linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3df"/><stop offset="1" stop-color="#bfe3f7"/></linearGradient></defs><rect width="340" height="150" fill="url(#ms)"/><circle cx="285" cy="38" r="16" fill="#fff6d0" opacity=".9"/><path d="M0 150 L70 62 L110 104 L190 28 L290 150Z" fill="#5d7f99"/><path d="M190 28 L162 62 L178 58 L190 74 L204 58 L220 66Z" fill="#fff"/><path d="M70 62 L52 86 L66 80 L78 92 L90 78Z" fill="#fff" opacity=".95"/><path d="M0 150 L120 92 L210 150Z" fill="#3f6b5a"/><path d="M150 150 L250 84 L340 150Z" fill="#2d5a49"/></svg>`;
+const SVG_MOUNT = `<svg viewBox="0 -56 340 206" role="img" aria-label="Ilustrasi pegunungan"><defs><linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3df"/><stop offset="1" stop-color="#bfe3f7"/></linearGradient></defs><rect y="-56" width="340" height="206" fill="url(#ms)"/><circle cx="292" cy="-14" r="16" fill="#fff6d0" opacity=".9"/><path d="M0 150 L70 62 L110 104 L190 28 L290 150Z" fill="#5d7f99"/><path d="M190 28 L162 62 L178 58 L190 74 L204 58 L220 66Z" fill="#fff"/><path d="M70 62 L52 86 L66 80 L78 92 L90 78Z" fill="#fff" opacity=".95"/><path d="M0 150 L120 92 L210 150Z" fill="#3f6b5a"/><path d="M150 150 L250 84 L340 150Z" fill="#2d5a49"/></svg>`;
 const CARD_ART = `<svg class="cardart" viewBox="0 0 120 76" aria-hidden="true"><defs><linearGradient id="ca" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c9c6e"/><stop offset="1" stop-color="#0b3f2e"/></linearGradient></defs><rect width="120" height="76" rx="11" fill="url(#ca)" stroke="rgba(255,255,255,.4)"/><circle cx="96" cy="-6" r="34" fill="rgba(255,255,255,.1)"/><rect x="12" y="16" width="20" height="14" rx="3" fill="#f2b92f"/><path d="M12 23h20M22 16v14" stroke="#c28a10" stroke-width="1"/><text x="12" y="60" font-size="10" font-weight="800" fill="#fff" letter-spacing="1.5">ARTU KAS</text><circle cx="98" cy="58" r="8" fill="#f2b92f" opacity=".95"/><circle cx="106" cy="58" r="8" fill="#fff" opacity=".7"/></svg>`;
 
 /* ---------- Komponen ---------- */
 function monthNav() {
-  return `<div class="mnav"><button class="ic" data-a="mprev" aria-label="Bulan sebelumnya">${I('left',18)}</button><span>${monthLabel(ui.month)}</span><button class="ic" data-a="mnext" aria-label="Bulan berikutnya">${I('right',18)}</button></div>`;
+  return `<div class="mnav"><button class="ic" data-a="mprev" aria-label="Bulan sebelumnya">${I('left',18)}</button><span class="mc">${I('cal',17)}${monthLabel(ui.month)}</span><button class="ic" data-a="mnext" aria-label="Bulan berikutnya">${I('right',18)}</button></div>`;
 }
 const prioBadge = p => `<i class="pr" style="color:${PRIO[p].c};background:${PRIO[p].c}1a">${PRIO[p].n}</i>`;
 function row(t, v) {
   const c = catOf(t.type, t.cat), plan = t.status === 'plan';
-  return `<button class="tx" data-a="edit" data-id="${esc(t.id)}">${tile(c)}<span class="tm"><b>${esc(t.title || c.n)}</b><small>${esc(c.n)} • ${dLabel(t.date)}${plan ? prioBadge(t.prio) : ''}</small>${plan && v ? vchip(v) : ''}</span><span class="ta ${t.type}">${t.type === 'in' ? '+' : '-'} ${fmt(t.amount)}</span></button>`;
+  return `<button class="tx" data-a="edit" data-id="${esc(t.id)}">${tile(c)}<span class="tm"><b>${esc(t.title || c.n)}</b><small>${esc(c.n)} • ${dLabel(t.date)}</small>${plan ? `<span class="vrow">${prioBadge(t.prio)}${v ? vchip(v) : ''}</span>` : ''}</span><span class="ta ${t.type}">${t.type === 'in' ? '+' : '-'} ${fmt(t.amount)}</span></button>`;
 }
 function donut(items, total, center) {
   let off = 0;
@@ -331,18 +371,18 @@ function vHome() {
   ${monthNav()}
   <section class="hero"><div class="hmain"><div>
     <div class="hl">Total saldo <button class="eye" data-a="eye" aria-label="Tampilkan atau sembunyikan saldo">${I(hide ? 'eyeoff' : 'eye', 16)}</button></div>
-    <div class="hv" ${hide ? '' : `data-count="${bal}"`}>${mk(fmt(bal))}</div>${chip}</div>${CARD_ART}</div>
-    <div class="hrow"><div><small>${I('down',13)}Pemasukan</small><b ${hide ? '' : `data-count="${st.inc}"`}>${mk(fmt(st.inc))}</b></div><div><small>${I('up',13)}Pengeluaran</small><b ${hide ? '' : `data-count="${st.out}"`}>${mk(fmt(st.out))}</b></div></div>
+    <div class="hv" ${hide ? '' : `data-count="${bal}"`}>${mk(fmt(bal))}</div></div>${CARD_ART}</div>${chip}
+    <div class="hrow"><div><small><em class="bg">${I('down',11)}</em>Pemasukan</small><b ${hide ? '' : `data-count="${st.inc}"`}>${mk(fmt(st.inc))}</b></div><div><small><em class="bg out">${I('up',11)}</em>Pengeluaran</small><b ${hide ? '' : `data-count="${st.out}"`}>${mk(fmt(st.out))}</b></div></div>
     ${gs > 0 ? `<div class="hsub">${I('landmark',14)}Di target tabungan ${mk(fmt(gs))} • Bebas dipakai ${mk(fmt(bal - gs))}</div>` : ''}
   </section>
   <div class="qa">
-    <button data-a="add" data-type="in"><i>${I('down',24)}</i>Pemasukan</button>
-    <button data-a="add" data-type="out"><i>${I('up',24)}</i>Pengeluaran</button>
-    <button data-a="add" data-type="out" data-plan="1"><i>${I('clip',24)}</i>Rencana</button>
-    <button data-a="check"><i>${I('help',24)}</i>Boleh?</button>
+    <button data-a="add" data-type="in"><i>${FI('inc',48)}</i>Pemasukan</button>
+    <button data-a="add" data-type="out"><i>${FI('out',48)}</i>Pengeluaran</button>
+    <button data-a="add" data-type="out" data-plan="1"><i>${FI('plan',48)}</i>Rencana</button>
+    <button data-a="check"><i>${FI('ask',48)}</i>Boleh?</button>
   </div>
   ${plans.length ? `<div class="card"><div class="ch"><h2>Rencana pengeluaran</h2><button class="link" data-a="filter" data-f="plan">Lihat semua</button></div>
-    ${plans.slice(0,4).map(t => { const c = catOf('out',t.cat); return `<div class="tx">${tile(c)}<span class="tm"><b>${esc(t.title || c.n)}</b><small>${prioBadge(t.prio)}${dLabel(t.date)} • ${fmt(t.amount)}</small>${vchip(vm[t.id])}</span><button class="pay" data-a="pay" data-id="${esc(t.id)}">Bayar</button></div>`; }).join('')}
+    ${plans.slice(0,4).map(t => { const c = catOf('out',t.cat); return `<div class="tx">${tile(c)}<span class="tm"><b>${esc(t.title || c.n)}</b><small>${dLabel(t.date)} • ${fmt(t.amount)}</small><span class="vrow">${prioBadge(t.prio)}${vchip(vm[t.id])}</span></span><button class="pay" data-a="pay" data-id="${esc(t.id)}">Bayar</button></div>`; }).join('')}
     <div class="note">Diurutkan menurut prioritas, dinilai dari saldo bebas setelah rencana di atasnya.</div></div>` : ''}
   <div class="sec"><h2>Transaksi terbaru</h2><button class="link" data-a="tab" data-t="tx">Lihat semua</button></div>
   <div class="card">${recent.length ? recent.map(t => row(t)).join('') : `<div class="empty"><div class="eb">${I('receipt',30)}</div><div>Belum ada transaksi.<br>Tekan tombol + untuk mencatat.</div></div>`}</div>`;
@@ -501,9 +541,9 @@ function vGoals() {
   return `<header class="top"><div class="tt">Target keuangan</div><button class="ic" data-a="goal-new" aria-label="Target baru">${I('plus',20)}</button></header>
   <div class="banner">${SVG_MOUNT}<div><h2>Bangun masa depan</h2><p>Tetapkan tujuan, pantau kemajuan, dan setor sedikit demi sedikit.</p></div></div>
   <div class="seg"><button class="${ui.gtab === 'mine' ? 'on' : ''}" data-a="gtab" data-g="mine">Target saya</button><button class="${ui.gtab === 'sugg' ? 'on' : ''}" data-a="gtab" data-g="sugg">Saran</button></div>
-  <div class="card">${ui.gtab === 'sugg' ? (sugg.length ? sugg.map((s,k) => `<button class="mr" data-a="goal-sugg" data-k="${k}"><span class="ti" style="background:#e6f6ee;color:#118a60">${I(s.i,22)}</span><span class="tm"><b>${esc(s.n)}</b><small>${esc(s.d)}${s.t ? ' • ' + fmt(s.t) : ''}</small></span>${I('plus',18)}</button>`).join('') : `<div class="empty"><div class="eb">${I('okc',30)}</div><div>Semua saran sudah Bos buat.</div></div>`)
+  <div class="card">${ui.gtab === 'sugg' ? (sugg.length ? sugg.map((s,k) => `<button class="mr" data-a="goal-sugg" data-k="${k}">${gt(s.i,"#13a073",22)}<span class="tm"><b>${esc(s.n)}</b><small>${esc(s.d)}${s.t ? ' • ' + fmt(s.t) : ''}</small></span>${I('plus',18)}</button>`).join('') : `<div class="empty"><div class="eb">${I('okc',30)}</div><div>Semua saran sudah Bos buat.</div></div>`)
     : (db.goals.length ? db.goals.map(g => { const p = Math.min(100, Math.round(g.saved / g.target * 100));
-      return `<button class="goal" data-a="goal-edit" data-id="${esc(g.id)}"><div class="gt"><span class="ti" style="background:#e6f6ee;color:#118a60">${I(g.emoji,22)}</span><div><b>${esc(g.name)}</b><small>${fmt(g.saved)} / ${fmt(g.target)}</small></div><span class="gp">${p}%${I('right',16)}</span></div><div class="bar"><i style="width:${p}%"></i></div></button>`; }).join('')
+      return `<button class="goal" data-a="goal-edit" data-id="${esc(g.id)}"><div class="gt">${gt(g.emoji,"#13a073",22)}<div><b>${esc(g.name)}</b><small>${fmt(g.saved)} / ${fmt(g.target)}</small></div><span class="gp">${p}%${I('right',16)}</span></div><div class="bar"><i style="width:${p}%"></i></div></button>`; }).join('')
       : `<div class="empty"><div class="eb">${I('mountain',30)}</div><div>Belum ada target.<br>Buka tab Saran atau tekan + untuk membuat.</div></div>`)}</div>`;
 }
 
@@ -517,14 +557,14 @@ function vProfile() {
   <div class="fh"><div><small>Kesehatan keuangan</small><div class="fv">${h ? healthLabel(sc) : 'Belum ada data'}</div><p>${h ? 'Skor bulan ini berdasarkan pemasukan, tabungan, dan dana darurat.' : 'Catat pemasukan bulan ini untuk melihat skor.'}</p></div>
     <div class="ring"><svg viewBox="0 0 42 42"><circle r="${R}" cx="21" cy="21" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="4"/><circle r="${R}" cx="21" cy="21" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="${sc} ${100 - sc}" stroke-dashoffset="${off}"/></svg><b>${h ? sc + '%' : '-'}</b></div></div>
   <div class="card">
-    <button class="mr" data-a="edit-name"><span class="ti" style="background:#e6f6ee;color:#118a60">${I('user',20)}</span><b>Nama panggilan</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
-    <button class="mr" data-a="split-cfg"><span class="ti" style="background:#ede9fe;color:#7c3aed">${I('sliders',20)}</span><b>Persen pembagian pemasukan</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
-    <button class="mr" data-a="to-split"><span class="ti" style="background:#fff3d6;color:#b7791f">${I('bulb',20)}</span><b>Aturan dan panduan keuangan</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
-    <button class="mr" data-a="export-csv"><span class="ti" style="background:#e0f2fe;color:#0284c7">${I('file',20)}</span><b>Ekspor ke Excel (CSV)</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
-    <button class="mr" data-a="backup"><span class="ti" style="background:#e6f6ee;color:#118a60">${I('download',20)}</span><b>Cadangkan data</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
-    <button class="mr" data-a="import"><span class="ti" style="background:#e6f6ee;color:#118a60">${I('upload',20)}</span><b>Pulihkan dari cadangan</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
+    <button class="mr" data-a="edit-name">${gt('user',"#13a073",20)}<b>Nama panggilan</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
+    <button class="mr" data-a="split-cfg">${gt('sliders','#7c5cf0',20)}<b>Persen pembagian pemasukan</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
+    <button class="mr" data-a="to-split">${gt('bulb','#e9a417',20)}<b>Aturan dan panduan keuangan</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
+    <button class="mr" data-a="export-csv">${gt('file','#1e9be0',20)}<b>Ekspor ke Excel (CSV)</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
+    <button class="mr" data-a="backup">${gt('download',"#13a073",20)}<b>Cadangkan data</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
+    <button class="mr" data-a="import">${gt('upload',"#13a073",20)}<b>Pulihkan dari cadangan</b>${I('right',18).replace('class="i"','class="i ch2"')}</button>
     <input id="imp" type="file" accept=".json,application/json" hidden>
-    <button class="mr dng" data-a="wipe"><span class="ti" style="background:#fdecec;color:#e5484d">${I('trash',20)}</span><b>Hapus semua data</b></button></div>
+    <button class="mr dng" data-a="wipe">${gt('trash','#e5484d',20)}<b>Hapus semua data</b></button></div>
   <div class="note" style="text-align:center">Data hanya tersimpan di perangkat ini, tidak dikirim ke server mana pun. Cadangkan secara berkala, terutama sebelum mengganti HP atau membersihkan data browser.</div>`;
 }
 
@@ -537,7 +577,7 @@ function setModal(html) {
   if (bd && !REDUCE) { bd.classList.add('out'); clearTimeout(setModal.t); setModal.t = setTimeout(() => { if (bd.classList.contains('out')) m.innerHTML = ''; }, 230); } else m.innerHTML = '';
 }
 const closeModal = () => setModal('');
-function chipsGroup(gid, list, val, cat) { return `<div class="cgrid" id="${gid}" data-val="${esc(val)}">${list.map(c => `<button type="button" class="chip ${cat ? 'cat' : ''} ${c.id === val ? 'on' : ''}" data-a="pick" data-g="${gid}" data-v="${esc(c.id)}">${cat ? `<span class="ci" style="background:${c.c}1c;color:${c.c}">${I(c.i,15)}</span>` : ''}${esc(c.n)}</button>`).join('')}</div>`; }
+function chipsGroup(gid, list, val, cat) { return `<div class="cgrid" id="${gid}" data-val="${esc(val)}">${list.map(c => `<button type="button" class="chip ${cat ? 'cat' : ''} ${c.id === val ? 'on' : ''}" data-a="pick" data-g="${gid}" data-v="${esc(c.id)}">${cat ? `<span class="ci g" style="${grad(c.c)}">${I(c.i,15)}</span>` : ''}${esc(c.n)}</button>`).join('')}</div>`; }
 const PRIO_LIST = [{id:'high',n:'Wajib'},{id:'mid',n:'Penting'},{id:'low',n:'Boleh ditunda'}];
 
 function mTx(type, id, pre) {
@@ -603,7 +643,7 @@ function mBudget(cat) {
 }
 function mBudgetAll() {
   setModal(`<div id="ba-root"><h3>Atur anggaran bulanan</h3><div class="note" style="margin:-6px 0 4px">Kosongkan kolom untuk tanpa batas.</div>
-    ${OUT.map(c => `<label class="fl" style="display:flex;align-items:center;gap:8px"><span class="ti" style="width:28px;height:28px;border-radius:9px;background:${c.c}1c;color:${c.c}">${I(c.i,16)}</span>${esc(c.n)}</label>${moneyField('ba-' + c.id, db.budgets[c.id] || 0)}`).join('')}
+    ${OUT.map(c => `<label class="fl" style="display:flex;align-items:center;gap:8px"><span class="ti g" style="width:28px;height:28px;border-radius:9px;${grad(c.c)}">${I(c.i,16)}</span>${esc(c.n)}</label>${moneyField('ba-' + c.id, db.budgets[c.id] || 0)}`).join('')}
     <button class="btn" data-a="save-budget-all">Simpan semua</button><button class="btn ghost" data-a="close-btn">Batal</button></div>`);
 }
 function mGoal(id, pre) {
@@ -639,8 +679,8 @@ function vOnboard() {
     <label class="fl">Nama panggilan Bos</label><input id="s-name" class="in" type="text" maxlength="30" placeholder="mis. Rizky">
     <button class="btn" data-a="start">Mulai ${I('right',18)}</button><div class="note" style="text-align:center">Data tersimpan di perangkat ini saja dan tetap bisa dipakai tanpa internet.</div></div>`;
 }
-const NAV = [['home','Beranda','home'],['stats','Analitik','chart'],['budget','Anggaran','wallet'],['goals','Target','mountain'],['profile','Profil','user']];
-function buildNav() { $('#nav').innerHTML = '<span class="ind" aria-hidden="true"></span>' + NAV.map(n => `<button data-a="tab" data-t="${n[0]}">${I(n[2],22)}<span>${n[1]}</span></button>`).join(''); }
+const NAV = [['home','Beranda','navhome'],['stats','Analitik','navstats'],['budget','Anggaran','navbudget'],['goals','Target','navgoals'],['profile','Profil','navprofile']];
+function buildNav() { if (!$('#defs')) { const d = document.createElement('div'); d.id = 'defs'; d.innerHTML = DEFS; document.body.prepend(d); } $('#nav').innerHTML = '<span class="ind" aria-hidden="true"></span>' + NAV.map(n => `<button data-a="tab" data-t="${n[0]}">${I(n[2],22)}<span>${n[1]}</span></button>`).join(''); }
 function render(mode) {
   const view = $('#view');
   document.body.classList.toggle('onb', !db.settings.onboarded);

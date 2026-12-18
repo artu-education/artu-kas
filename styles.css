@@ -252,3 +252,31 @@ body.onb .nav{display:none}
 @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes kenburns{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* v3.1 penyempurnaan */
+.hv{font-size:27px;white-space:nowrap}.cardart{width:96px}
+.hmain+.hchip{display:inline-flex;margin:2px 0 12px;white-space:nowrap}
+.tx,.cr,.goal,.mr{border-radius:0}
+.vrow{display:flex;align-items:center;gap:6px;margin-top:5px}.vrow .vb{margin:0}.vrow .pr{padding:3px 8px;border-radius:8px}
+.ti.g{color:#fff;border-radius:15px}.ti.g .f{fill-opacity:.34}
+.ci.g{color:#fff}.chip.cat .ci.g .f{fill-opacity:.34}
+.chip.cat.on .ci.g{box-shadow:0 0 0 2px #fff}
+.nav button .f{fill-opacity:.1;transition:fill-opacity .3s}.nav button.on .f{fill-opacity:.3}
+.qa i .f{fill-opacity:.22}.qa i{width:58px;height:58px}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,58,96,.6),rgba(14,58,96,0) 64%);pointer-events:none}
+.banner div{z-index:2}
+.fab{width:52px;height:52px;border-radius:18px;bottom:calc(env(safe-area-inset-bottom) + 84px)}
+.bar i{transform-origin:left;animation:barin .9s var(--ease) both}
+@keyframes barin{from{transform:scaleX(0)}}
+.card,.bhero,.hero,.tip,.fh{border-radius:26px}
+
+/* ikon fitur */
+.qa i{width:64px;height:64px;background:linear-gradient(160deg,#fff,#f1f8f5);border:1px solid #e3efe9}
+.qa i .fi{filter:drop-shadow(0 3px 4px rgba(10,74,53,.22));transition:transform .4s var(--spring)}
+.qa button:active .fi{transform:scale(.9) rotate(-6deg)}
+.mnav .mc{display:inline-flex;align-items:center;gap:7px}.mnav .mc .i{color:var(--g7)}
+.bg{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#34d399;color:#06432f;margin-right:6px;font-style:normal;vertical-align:-5px}
+.bg.out{background:#ffb35c;color:#5a2a00}
+.nav button.on .f2{fill-opacity:.8}.nav button .f2{fill-opacity:.4}
+.nav button .i{width:26px;height:26px}
+.qa i{width:68px;height:68px}
