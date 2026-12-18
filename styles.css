@@ -168,7 +168,8 @@ svg text{font-family:inherit}
 /* nav & fab */
 .fab{position:fixed;z-index:20;bottom:calc(env(safe-area-inset-bottom) + 86px);right:max(18px,calc(50% - 222px));width:56px;height:56px;border-radius:20px;background:linear-gradient(135deg,#19b27c,#0b5a40);color:#fff;display:grid;place-items:center;box-shadow:0 12px 24px rgba(10,74,53,.38);transition:transform .35s var(--spring),box-shadow .3s;animation:fabIn .7s var(--spring) .3s both}
 .fab:active{transform:scale(.88) rotate(90deg)}
-body.modal .fab,body.onb .fab{transform:scale(0) rotate(90deg);pointer-events:none}
+body.modal .fab{animation:none;transform:scale(0) rotate(90deg);pointer-events:none}
+body.onb .fab{display:none}
 @keyframes fabIn{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
 .nav{position:fixed;z-index:15;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px 6px calc(env(safe-area-inset-bottom) + 8px);border-radius:24px 24px 0 0;box-shadow:0 -1px 0 rgba(16,60,45,.04),0 -10px 30px rgba(16,60,45,.08)}
 .nav .ind{position:absolute;top:8px;left:6px;width:calc((100% - 12px) / 5);height:calc(100% - 16px - env(safe-area-inset-bottom));display:grid;place-items:start center;pointer-events:none;transition:transform .5s var(--spring)}
