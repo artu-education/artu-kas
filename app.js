@@ -344,7 +344,7 @@ function monthNav() {
 const prioBadge = p => `<i class="pr" style="color:${PRIO[p].c};background:${PRIO[p].c}1a">${PRIO[p].n}</i>`;
 function row(t, v) {
   const c = catOf(t.type, t.cat), plan = t.status === 'plan';
-  return `<button class="tx" data-a="edit" data-id="${esc(t.id)}">${tile(c)}<span class="tm"><b>${esc(t.title || c.n)}</b><small>${esc(c.n)} • ${dLabel(t.date)}</small>${plan ? `<span class="vrow">${prioBadge(t.prio)}${v ? vchip(v) : ''}</span>` : ''}</span><span class="ta ${t.type}">${t.type === 'in' ? '+' : '-'} ${fmt(t.amount)}</span></button>`;
+  return `<button class="tx" data-a="edit" data-id="${esc(t.id)}">${tile(c)}<span class="tm"><b>${esc(t.title || c.n)}</b><small>${esc(c.n)} • ${dLabel(t.date)}</small>${t.note ? `<small class="nt">${esc(t.note)}</small>` : ''}${plan ? `<span class="vrow">${prioBadge(t.prio)}${v ? vchip(v) : ''}</span>` : ''}</span><span class="ta ${t.type === 'in' ? 'inc' : 'out'}">${t.type === 'in' ? '+' : '-'} ${fmt(t.amount)}</span></button>`;
 }
 function donut(items, total, center) {
   let off = 0;
@@ -372,7 +372,7 @@ function vHome() {
   <section class="hero"><div class="hmain"><div>
     <div class="hl">Total saldo <button class="eye" data-a="eye" aria-label="Tampilkan atau sembunyikan saldo">${I(hide ? 'eyeoff' : 'eye', 16)}</button></div>
     <div class="hv" ${hide ? '' : `data-count="${bal}"`}>${mk(fmt(bal))}</div></div>${CARD_ART}</div>${chip}
-    <div class="hrow"><div><small><em class="bg">${I('down',11)}</em>Pemasukan</small><b ${hide ? '' : `data-count="${st.inc}"`}>${mk(fmt(st.inc))}</b></div><div><small><em class="bg out">${I('up',11)}</em>Pengeluaran</small><b ${hide ? '' : `data-count="${st.out}"`}>${mk(fmt(st.out))}</b></div></div>
+    <div class="hrow"><button data-a="hist" data-f="in"><small><em class="bg">${I('down',11)}</em>Pemasukan</small><b ${hide ? '' : `data-count="${st.inc}"`}>${mk(fmt(st.inc))}</b><u>Lihat riwayat</u></button><button data-a="hist" data-f="out"><small><em class="bg out">${I('up',11)}</em>Pengeluaran</small><b ${hide ? '' : `data-count="${st.out}"`}>${mk(fmt(st.out))}</b><u>Lihat riwayat</u></button></div>
     ${gs > 0 ? `<div class="hsub">${I('landmark',14)}Di target tabungan ${mk(fmt(gs))} • Bebas dipakai ${mk(fmt(bal - gs))}</div>` : ''}
   </section>
   <div class="qa">
@@ -398,11 +398,17 @@ function txList() {
   if (f === 'plan') { const vm = simulate(); const ids = new Set(list.map(t => t.id)); return plansSorted().filter(t => ids.has(t.id)).map(t => row(t, vm[t.id])).join(''); }
   return groupByDate(list.sort(byDateDesc));
 }
+function txSummary() {
+  const f = ui.filter; if (f !== 'in' && f !== 'out') return '';
+  const l = db.tx.filter(t => dn(t) && t.type === f && inM(t, ui.month));
+  return `<div class="sumbar ${f}"><div><small>Total ${f === 'in' ? 'pemasukan' : 'pengeluaran'} ${monthLabel(ui.month)}</small><b>${fmt(sum(l))}</b></div><span>${l.length} catatan</span></div>`;
+}
 function vTx() {
   const F = [['all','Semua'],['in','Pemasukan'],['out','Pengeluaran'],['plan','Rencana']];
   return `<header class="top"><button class="ic" data-a="tab" data-t="home" aria-label="Kembali">${I('left',20)}</button><div class="tt">Transaksi</div><button class="ic" data-a="export-csv" aria-label="Ekspor CSV">${I('download',20)}</button></header>
   ${ui.filter === 'plan' ? '' : monthNav()}
   <div class="chips">${F.map(([k,n]) => `<button class="chip ${ui.filter === k ? 'on' : ''}" data-a="filter" data-f="${k}">${n}</button>`).join('')}</div>
+  ${txSummary()}
   <label class="search">${I('search',18)}<input id="q" type="search" placeholder="Cari transaksi..." value="${esc(ui.q)}"></label>
   <div class="card" id="txlist">${txList()}</div>`;
 }
@@ -447,6 +453,10 @@ function chartSvg(b, out) {
   }
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Grafik pengeluaran">${s}${tag}</svg>`;
 }
+function histList(type, b) {
+  const l = db.tx.filter(t => dn(t) && t.type === type && b.idx(t) >= 0).sort(byDateDesc);
+  return l.length ? l.map(t => row(t)).join('') : `<div class="empty"><div class="eb">${I(type === 'in' ? 'down' : 'up', 30)}</div><div>Belum ada ${type === 'in' ? 'pemasukan' : 'pengeluaran'} pada periode ini.</div></div>`;
+}
 function vStats() {
   const b = bucketsDef(), inc = Array(b.n).fill(0), out = Array(b.n).fill(0), catOut = {}, catIn = {};
   db.tx.filter(dn).forEach(t => {
@@ -474,6 +484,7 @@ function vStats() {
     <div style="background:${totIn - totOut < 0 ? '#fdecec' : '#e8f6ef'};color:${totIn - totOut < 0 ? '#8e1f23' : '#0a4a35'}"><small>${I('wallet',13)}Selisih</small><b>${fmt(totIn - totOut)}</b></div></div></div>
   <div class="card"><div class="ch"><h2>Kategori teratas</h2></div>
     ${outL.length ? outL.map(x => `<div class="cr">${tile(x.c)}<div class="cb"><div class="l"><span>${esc(x.c.n)}</span><span class="r">${fmt(x.v)}<small>${Math.round(x.v / totOut * 100)}%</small></span></div><div class="bar"><i style="width:${Math.round(x.v / totOut * 100)}%;background:${x.c.c}"></i></div></div></div>`).join('') : `<div class="empty"><div class="eb">${I('chart',30)}</div><div>Belum ada pengeluaran pada periode ini.</div></div>`}</div>
+  <div class="card"><div class="ch"><h2>Riwayat pemasukan</h2><button class="link" data-a="hist" data-f="in">Buka di Transaksi</button></div>${histList('in', b)}</div>
   <div class="card"><div class="ch"><h2>Pemasukan dari mana</h2></div>
     ${inL.length ? inL.map(x => `<div class="cr">${tile(x.c)}<div class="cb"><div class="l"><span>${esc(x.c.n)}</span><span class="r">${fmt(x.v)}<small>${Math.round(x.v / totIn * 100)}%</small></span></div><div class="bar"><i style="width:${Math.round(x.v / totIn * 100)}%;background:${x.c.c}"></i></div></div></div>`).join('') : `<div class="empty"><div class="eb">${I('down',30)}</div><div>Belum ada pemasukan pada periode ini.</div></div>`}</div>`;
 }
@@ -749,6 +760,7 @@ function act(a, el, ev) {
       db.tx = db.tx.filter(t => t.id !== el.dataset.id); save(); closeModal(); toast('Dihapus'); render('soft'); break;
     case 'pay': { const t = db.tx.find(x => x.id === el.dataset.id); if (t) { t.status = 'done'; t.date = todayISO(); save(); closeModal(); toast('Ditandai sudah dibayar'); render('soft'); } break; }
     case 'check-plan': { const amt = moneyVal('c-amt'); if (!amt) { toast('Isi nominalnya dulu'); break; } mTx('out', null, {plan:true, amount:amt, cat:$('#c-cat').dataset.val, prio:$('#c-prio').dataset.val}); break; }
+    case 'hist': ui.filter = el.dataset.f; ui.q = ''; ui.tab = 'tx'; render(true); try { window.scrollTo({top:0}); } catch (x) {} break;
     case 'filter': ui.filter = el.dataset.f; ui.tab = 'tx'; render(true); break;
     case 'period': ui.period = el.dataset.p; ui.sel = null; render(true); break;
     case 'bar': ui.sel = +el.dataset.i; render(); break;
